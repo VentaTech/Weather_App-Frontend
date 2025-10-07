@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "description": "frontend for weather_app",
+  "main": "index.js",
+  "repository": "https://github.com/VentaTech/Weather_App-Frontend.git",
+  "author": "Dorcas Mucheche <dorcasmucheche@gmail.com>",
+  "license": "MIT"
+  
+}
