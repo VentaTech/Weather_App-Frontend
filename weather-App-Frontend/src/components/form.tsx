@@ -1,17 +1,33 @@
 import { MyButton } from "./button";
 import { TextInput } from "./textInput";
 import { useState } from "react";
+import { DailyWeather ,DisplayDailyWeatherProps} from "../pages/dailyWeather";
+import { useNavigate } from "react-router-dom";
+import { OnChangeParams } from "./textInput";
 
-interface Response{
+
+export interface Response{
     success: boolean;
     message: string;
+    temperature: string;
+    humidity: string;
+    pressure: string;
 }
 
 export function Form(){
 
+const navigate = useNavigate()
+
     const [city, setCity] = useState('')
-    const[weatherData, setweatherData] = useState('')
-const[viewSpan, setviewSpan] = useState('')
+    const[viewSpan, setviewSpan] = useState('')
+const [temperature, settemperature] = useState('')
+const [humidity, sethumidity] = useState('')
+const [pressure, setpressure] = useState('')
+
+function handleInputChange(params: OnChangeParams){
+console.log(params.value)
+console.log(params.name)
+}
 
     function handleCityChange(cityValue: string){
 setCity(cityValue)
@@ -38,9 +54,19 @@ console.log(viewSpan)
     
 
      if(data.success){
-        console.log('success')
-        console.log(data.message)
-        setweatherData(data.message)
+      
+       
+        const dataInfo: DisplayDailyWeatherProps = {
+       humidity: data.humidity,
+    pressure: data.pressure,
+    city: city,
+    viewSpan: viewSpan,
+    temperature: data.temperature
+        }
+
+        console.log(dataInfo)
+      navigate("/DailyWeather", { state: dataInfo })
+       
      }
    }catch(error){
     console.error('Error frm server', error)
@@ -51,25 +77,28 @@ console.log(viewSpan)
    
     return(
         <>
-        <p>{weatherData}</p>
+      
         <form>
-            {/* <TextInput 
-            placeholder="city" id="city" name="city"
+            <TextInput 
+            placeholder="city" id="city" name="city" onChange={handleInputChange}
             /> <br />
             <TextInput
-            placeholder="your name" id="name" name="name"
+            placeholder="viewSpan" id="viewSpan" name="viewSpan" onChange={handleInputChange}
             /> <br />
-            <TextInput
-            placeholder="viewspan" id="viewspan" name="viewspan"
-            /> <br /> <br/> */}
-            <input type="text" onChange={(e)=>handleCityChange(e.target.value)} /> <br />
+            <MyButton name="Submit" 
+            /> <br /> <br/>
+
+            {/* <input type="text" onChange={(e)=>handleCityChange(e.target.value)} /> <br />
              <input type="text" onChange={(e)=>handleViewSpanChange(e.target.value)} /> <br />
            
             <button  onClick={(e)=>{
                 e.preventDefault()
                 handleSubmit()
-            }}>Submit</button>
+            }}>Submit</button> <br />  <br /> */}
+           
+      
         </form>
         </>
     )
 }
+
