@@ -3,6 +3,12 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+
+  --rich-black: #0d1b2aff;
+ --oxford-blue: #1b263bff;
+ --yinmn-blue: #415a77ff;
+ --silver-lake-blue: #778da9ff;
+ --platinum: #e0e1ddff;
 }
 
 .logo {
@@ -49,3 +55,59 @@
   background-color: black;
   color: white;
 }
+
+.myButton{
+  padding: 10PX 50px;
+  background-color: black;
+  border-radius: 15px;
+  color: white;
+  border: none;
+  border-bottom: 2px solid white;
+}
+
+.Linkpanel{
+  display: flex;
+  justify-content: space-between;
+  width: 600px;
+  height: 25%;
+}
+
+.weatherHistoryCity{
+
+  color: white;
+  background-color: rgb(113, 113, 113);
+  box-shadow: 2px 5px 8px black;
+  border-radius: 20px;
+  padding: 10px 170px;
+  font-family: cursive;
+}
+
+.weatherTime{
+  background-color: #b8b8b8;
+  color: black;
+  font-weight: bold;
+  padding: 8px 12px;
+  margin-bottom: 5px;
+}
+
+
+.historiespanel{
+  padding: 15px 80px;
+  background-color: black;
+  border-radius: 10px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.historyTexts{
+  background-color: whitesmoke;
+  padding: 5px 50px;
+  border-radius: 10px;
+  color: black
+}
+
+.cityColor{
+  color: red;
+}
+ /* CSS HEX */
+ 
