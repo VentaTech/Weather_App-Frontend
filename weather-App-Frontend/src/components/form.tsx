@@ -1,9 +1,10 @@
 import { MyButton } from "./button";
 import { TextInput } from "./textInput";
 import { useState } from "react";
-import { DailyWeather ,DisplayDailyWeatherProps} from "../pages/dailyWeather";
+import type { DisplayDailyWeatherProps } from "../pages/dailyWeather";
 import { useNavigate } from "react-router-dom";
-import { OnChangeParams } from "./textInput";
+import type { OnChangeParams } from "./textInput";
+import type { WeeklyWeatherData } from "../pages/weeklyWeather";
 
 
 export interface Response{
@@ -20,28 +21,37 @@ const navigate = useNavigate()
 
     const [city, setCity] = useState('')
     const[viewSpan, setviewSpan] = useState('')
-const [temperature, settemperature] = useState('')
-const [humidity, sethumidity] = useState('')
-const [pressure, setpressure] = useState('')
+// const [temperature, settemperature] = useState('')
+// const [humidity, sethumidity] = useState('')
+// const [pressure, setpressure] = useState('')
 
 function handleInputChange(params: OnChangeParams){
-console.log(params.value)
-console.log(params.name)
+
+   
+    console.log(params.value)
+    console.log(params.name)
+    if (params.name === "city") {
+        setCity(params.value)
+    } else if (params.name === "viewSpan") {
+        setviewSpan(params.value)
+    }
 }
 
-    function handleCityChange(cityValue: string){
-setCity(cityValue)
-console.log(city)
-    }
+//     function handleCityChange(cityValue: string){
+// setCity(cityValue)
+// console.log(city)
+//     }
 
-    function handleViewSpanChange(viewSpanValue: string){
-setviewSpan(viewSpanValue)
-console.log(viewSpan)
-    }
+//     function handleViewSpanChange(viewSpanValue: string){
+// setviewSpan(viewSpanValue)
+// console.log(viewSpan)
+//     }
 
   async  function handleSubmit(){
+
+    if (viewSpan === 'day'){
     
-         const url = `http://localhost:3000/formDetails?city=${city}&viewSpan=${viewSpan}`
+         const url = `http://localhost:3000/formDetails?city=${city.toLowerCase()}&viewSpan=${viewSpan}`
 
    try{
      const response = await fetch(url,{
@@ -54,7 +64,7 @@ console.log(viewSpan)
     
 
      if(data.success){
-      
+     
        
         const dataInfo: DisplayDailyWeatherProps = {
        humidity: data.humidity,
@@ -72,31 +82,56 @@ console.log(viewSpan)
     console.error('Error frm server', error)
     throw error
    }
+    }
 
+    if(viewSpan === 'week'){
+
+        const url = `http://localhost:3000/formDetails?city=${city.toLowerCase()}&viewSpan=${viewSpan}`
+
+        try{
+            const response = await fetch(url,{
+                method: 'GET',
+                headers:{
+                    'Content-Type': 'application/json'
+                },
+            })
+
+            const data = await response.json()
+            console.log('data', data)
+            const weeklyWeather = data.days.map((day: WeeklyWeatherData)=>({
+              datetime: day.datetime,
+              city: city,
+              temperature: day.temperature,
+              windspeed: day.windspeed,
+              humidity: day.humidity,
+            }))
+
+            console.log('map infodays', weeklyWeather)
+            navigate('/weeklyweather', {state: weeklyWeather})
+        }catch(error){
+            console.error(error)
+            throw error
+        }
+    }
     }
    
     return(
         <>
-      
+      <h1>Search Current Weather</h1>
         <form>
             <TextInput 
             placeholder="city" id="city" name="city" onChange={handleInputChange}
-            /> <br />
+            /> <br /> <br />
             <TextInput
             placeholder="viewSpan" id="viewSpan" name="viewSpan" onChange={handleInputChange}
-            /> <br />
+            /> <br /> <br />
             <MyButton name="Submit" 
-            /> <br /> <br/>
-
-            {/* <input type="text" onChange={(e)=>handleCityChange(e.target.value)} /> <br />
-             <input type="text" onChange={(e)=>handleViewSpanChange(e.target.value)} /> <br />
-           
-            <button  onClick={(e)=>{
+            onClick={(e)=>{
                 e.preventDefault()
                 handleSubmit()
-            }}>Submit</button> <br />  <br /> */}
-           
-      
+            }}
+            /> <br /> <br/>
+        
         </form>
         </>
     )
